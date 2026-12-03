@@ -1,0 +1,33 @@
+.login-body {
+  min-height: 100vh; display: grid; place-items: center;
+  background: linear-gradient(180deg, var(--mint) 0%, var(--sun) 100%);
+}
+.login-wrap { width: 100%; max-width: 420px; padding: 32px 16px; }
+
+.brand { text-align: center; margin-bottom: 20px; }
+.brand h1 { margin: 8px 0 0; font-size: 2.2rem; font-weight: 900; color: var(--coral-dark); }
+.brand p { margin: 0; color: var(--muted); }
+
+.trio { display: flex; justify-content: center; align-items: flex-end; }
+.bunny {
+  display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%;
+  font-size: 2.4rem; border: 3px solid var(--paper);
+}
+.b-khin { background: var(--mustard); margin-right: -10px; z-index: 1; }
+.b-win  { background: #c5cbd3; width: 84px; height: 84px; font-size: 2.8rem; z-index: 2; }
+.b-zar  { background: var(--coral); margin-left: -10px; z-index: 1; }
+
+.login-card { padding: 24px; margin: 0; }
+.login-card .btn { width: 100%; }
+
+.tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 20px; background: var(--sun); padding: 5px; border-radius: 999px; }
+.tabs button {
+  border: 0; cursor: pointer; padding: 9px 0; border-radius: 999px;
+  background: transparent; font: 700 .95rem var(--font); color: var(--muted);
+}
+.tabs button[aria-selected="true"] { background: var(--coral); color: #fff; }
+
+.error {
+  margin: 0 0 16px; padding: 10px 14px; border-radius: 12px;
+  background: #fde8e2; border: 2px solid var(--coral); color: var(--coral-dark); font-size: .92rem;
+}

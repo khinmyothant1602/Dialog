@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dialog｜日記から動画をつくる</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/app.css">
+</head>
+<body>
+
+<!-- ナビゲーションバー -->
+<header class="top">
+  <a class="logo" href="#write">Dialog</a>
+  <nav class="nav" aria-label="メインメニュー">
+    <a href="#write" data-view="write">日記を書く</a>
+    <a href="#movie" data-view="movie">動画</a>
+    <a href="#calendar" data-view="calendar">思い出カレンダー</a>
+  </nav>
+  <span class="user">ログイン中：ゲスト</span>
+</header>
+
+<main class="page">
+
+  <!-- メイン画面：日記・写真/動画・キャラクターだけ -->
+  <section class="view" id="view-write" aria-labelledby="h-write">
+    <h1 id="h-write">今日の日記</h1>
+    <form id="diary-form" action="save_diary.php" method="post" enctype="multipart/form-data">
+
+      <div class="card">
+        <h2>日記</h2>
+        <div class="field">
+          <label for="date">日付</label>
+          <input type="date" id="date" name="diary_date" required>
+        </div>
+        <div class="field">
+          <label for="title">タイトル</label>
+          <input type="text" id="title" name="title" maxlength="40" placeholder="例：初めて海を見た日">
+        </div>
+        <div class="field">
+          <label for="body">今日のできごと</label>
+          <textarea id="body" name="body" rows="5" required placeholder="一言でも大丈夫です。"></textarea>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>写真・動画</h2>
+        <div class="field">
+          <label for="media">ファイルを選ぶ</label>
+          <input type="file" id="media" name="media[]" accept="image/*,video/*" multiple>
+          <div class="thumbs" id="thumbs"></div>
+        </div>
+      </div>
+
+      <fieldset class="card chars">
+        <legend>キャラクター</legend>
+        <label class="char"><input type="radio" name="character" value="Khin" checked><span class="face c-khin">🐰</span><span>Khin</span></label>
+        <label class="char"><input type="radio" name="character" value="Win"><span class="face c-win">🐰</span><span>Win</span></label>
+        <label class="char"><input type="radio" name="character" value="KhineZar"><span class="face c-zar">🐰</span><span>KhineZar</span></label>
+      </fieldset>
+
+      <button class="btn" type="submit">動画を作る</button>
+    </form>
+  </section>
+
+  <!-- 動画画面 -->
+  <section class="view" id="view-movie" aria-labelledby="h-movie" hidden>
+    <h1 id="h-movie">動画</h1>
+    <p class="date-label" id="movie-date"></p>
+    <div class="stage" id="stage" aria-live="polite">
+      <div class="stage-empty" id="stage-empty">
+        <span class="big">🐰</span>
+        <p>日記を書いて「動画を作る」を押すと、ここに動画が出ます。</p>
+      </div>
+      <div class="stage-making" id="stage-making" hidden>
+        <span class="big spin">🐰</span>
+        <p>動画を作っています…</p>
+      </div>
+      <div class="stage-movie" id="stage-movie" hidden>
+        <div class="slides" id="slides"></div>
+        <span class="mascot" id="mascot">🐰</span>
+        <p class="caption" id="caption"></p>
+      </div>
+    </div>
+    <div class="movie-info" id="movie-info" hidden>
+      <h3 id="movie-title"></h3>
+      <p id="movie-body"></p>
+      <button class="btn btn-ghost" type="button" id="edit-btn">日記を直す</button>
+    </div>
+    <p class="note">プレビューです。実際の動画は、PHPからPythonで作ります。</p>
+  </section>
+
+  <!-- 思い出カレンダー画面 -->
+  <section class="view" id="view-calendar" aria-labelledby="h-cal" hidden>
+    <h1 id="h-cal">思い出カレンダー</h1>
+    <div class="card cal">
+      <div class="cal-head">
+        <button type="button" id="prev" aria-label="前の月">‹</button>
+        <strong id="cal-title"></strong>
+        <button type="button" id="next" aria-label="次の月">›</button>
+      </div>
+      <div class="cal-grid" id="cal-grid"></div>
+      <p class="hint">🐰のある日は、日記と動画が残っています。日付を押すと、動画画面で見られます。</p>
+    </div>
+    <ul class="recent" id="recent"></ul>
+  </section>
+
+</main>
+
+<script src="../js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dialog｜ログイン</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="login.css">
+</head>
+<body class="login-body">
+
+<main class="login-wrap">
+  <div class="brand">
+    <div class="trio" aria-hidden="true">
+      <span class="bunny b-khin">🐰</span>
+      <span class="bunny b-win">🐰</span>
+      <span class="bunny b-zar">🐰</span>
+    </div>
+    <h1>Dialog</h1>
+    <p>書く・撮るだけで、毎日がムービーに</p>
+  </div>
+
+  <div class="card login-card">
+    <div class="tabs" role="tablist" aria-label="ログインと会員登録">
+      <button type="button" role="tab" id="tab-login" aria-selected="true" aria-controls="panel-login">ログイン</button>
+      <button type="button" role="tab" id="tab-register" aria-selected="false" aria-controls="panel-register">会員登録</button>
+    </div>
+
+    <p class="error" id="msg" role="alert" hidden></p>
+
+    <!-- ログイン -->
+    <form id="panel-login" role="tabpanel" aria-labelledby="tab-login" action="login.php" method="post">
+      <div class="field">
+        <label for="login-email">メールアドレス</label>
+        <input type="email" id="login-email" name="email" autocomplete="email" required>
+      </div>
+      <div class="field">
+        <label for="login-pass">パスワード</label>
+        <input type="password" id="login-pass" name="password" autocomplete="current-password" required>
+      </div>
+      <button class="btn" type="submit">ログインする</button>
+    </form>
+
+    <!-- 会員登録 -->
+    <form id="panel-register" role="tabpanel" aria-labelledby="tab-register" action="register.php" method="post" hidden>
+      <div class="field">
+        <label for="reg-name">ニックネーム</label>
+        <input type="text" id="reg-name" name="nickname" maxlength="20" required>
+      </div>
+      <div class="field">
+        <label for="reg-email">メールアドレス</label>
+        <input type="email" id="reg-email" name="email" autocomplete="email" required>
+      </div>
+      <div class="field">
+        <label for="reg-pass">パスワード</label>
+        <input type="password" id="reg-pass" name="password" autocomplete="new-password" minlength="8" required>
+        <p class="hint">8文字以上で入力してください。</p>
+      </div>
+      <div class="field">
+        <label for="reg-pass2">パスワード（もう一度）</label>
+        <input type="password" id="reg-pass2" autocomplete="new-password" minlength="8" required>
+      </div>
+      <button class="btn" type="submit">登録する</button>
+    </form>
+  </div>
+</main>
+
+<script>
+  const tabs = { login: ["tab-login", "panel-login"], register: ["tab-register", "panel-register"] };
+  const msg = document.getElementById("msg");
+
+  function openTab(name) {
+    Object.entries(tabs).forEach(([key, [t, p]]) => {
+      const on = key === name;
+      document.getElementById(t).setAttribute("aria-selected", on);
+      document.getElementById(p).hidden = !on;
+    });
+    msg.hidden = true;
+  }
+  document.getElementById("tab-login").addEventListener("click", () => openTab("login"));
+  document.getElementById("tab-register").addEventListener("click", () => openTab("register"));
+
+  // 登録フォーム：パスワードの確認
+  document.getElementById("panel-register").addEventListener("submit", (e) => {
+    if (document.getElementById("reg-pass").value !== document.getElementById("reg-pass2").value) {
+      e.preventDefault();
+      msg.textContent = "パスワードが一致しません。同じものを2回入力してください。";
+      msg.hidden = false;
+    }
+  });
+
+  // PHPがエラーを返したとき： login.html?error=login  /  ?error=register  /  ?error=exists
+  const err = new URLSearchParams(location.search).get("error");
+  const texts = {
+    login: "メールアドレスかパスワードが違います。",
+    register: "登録できませんでした。入力内容を確認してください。",
+    exists: "このメールアドレスは、すでに登録されています。",
+  };
+  if (err && texts[err]) {
+    if (err !== "login") openTab("register");
+    msg.textContent = texts[err];
+    msg.hidden = false;
+  }
+</script>
+</body>
+</html>
